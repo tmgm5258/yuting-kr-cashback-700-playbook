@@ -616,11 +616,11 @@ b .term{font-weight:inherit}
       <div class="ui-rail-region">Investing.com Korea test</div>
       <div class="ui-rail-sub">South Korea · Korea $700 cashback ·<br>from Trade Now to the cashback, end to end</div>
       <div class="ui-prog-label">Still to confirm</div>
-      <button type="button" class="ui-prog" id="ckProg" aria-label="Still to confirm: 0 of 5 confirmed. The checklist tab comes next."><span class="ui-prog-top"><span class="ui-prog-n" id="ckProgN">0 / 5</span><span class="ui-prog-s">confirmed</span></span><span class="ui-prog-bar"><i id="ckProgBar" style="width:0%"></i></span></button>
+      <button type="button" class="ui-prog" id="ckProg" aria-label="Still to confirm: 0 of 6 confirmed. The checklist tab comes next."><span class="ui-prog-top"><span class="ui-prog-n" id="ckProgN">0 / 6</span><span class="ui-prog-s">confirmed</span></span><span class="ui-prog-bar"><i id="ckProgBar" style="width:0%"></i></span></button>
     </div>
     <nav class="ui-list" aria-label="Playbook tabs">
       <button type="button" class="ui-item is-active" id="tab-summary" aria-current="page" aria-controls="panel-summary"><span class="ui-item-top"><span class="ui-item-name">Client journey</span><span class="ui-chip">1 min</span></span><span class="ui-item-role">From Trade Now, step by step</span></button>
-      <button type="button" class="ui-item is-pending" id="tab-checklist" aria-disabled="true"><span class="ui-item-top"><span class="ui-item-name">To confirm</span><span class="ui-chip is-red">5</span></span><span class="ui-item-role">With OP, Raine and Yuting</span></button>
+      <button type="button" class="ui-item is-pending" id="tab-checklist" aria-disabled="true"><span class="ui-item-top"><span class="ui-item-name">To confirm</span><span class="ui-chip is-red">6</span></span><span class="ui-item-role">With OP, Raine and Yuting</span></button>
       <div class="ui-group">Start here</div>
       <button type="button" class="ui-item is-pending" id="tab-p01" aria-disabled="true"><span class="ui-item-top"><span class="ui-item-name">01 About the test</span><span class="ui-chip is-muted">Facts</span></span><span class="ui-item-role">Investing.com Korea, with Yuting</span></button>
       <button type="button" class="ui-item is-pending" id="tab-p02" aria-disabled="true"><span class="ui-item-top"><span class="ui-item-name">02 The $700 cashback</span><span class="ui-chip is-muted">Facts</span></span><span class="ui-item-role">Tiers, T&amp;C and how to opt in</span></button>
@@ -752,8 +752,8 @@ var STAGE={1:'Trade Now',2:'Our page',3:'Get the app',4:'Join',5:'Cashback'};
 var LABEL={auto:'Automatic',partly:'Partly automatic',manual:'Manual',none:'No set owner',dec:'Decision'};
 /* status: an icon on a coloured token (bolt on green, person and bolt on blue, person on red); text stays white */
 var COLOR={auto:'#F3F6FF',partly:'#F3F6FF',manual:'#F3F6FF',none:'#FBBF24',dec:'#C9D5F0'};
-var R1=[145.5,407.3,669.1,930.9,1192.7,1454.5];   /* row 1: 6 steps, from Trade Now to the $700 page in the app */
-var C=[145.5,472.8,800,1127.3,1454.5];            /* row 2: 5 steps, from joining the $700 to the cashback */
+var R1=[145.5,407.3,669.1,930.9,1192.7,1454.5];   /* row 1: 6 steps, from Trade Now to the app download */
+var C=[145.5,472.8,800,1127.3,1454.5];            /* row 2 uses the same 6 columns, from the $700 page in the app to the cashback */
 var R=C;
 var YH=278,Y1=412,Y2=652,YL=800,YS=508,XL=30;
 
@@ -810,7 +810,7 @@ var NODES=[
    time:'A few seconds.',
    src:'Yuting (2 Dec)'
   }},
- {k:'h21',st:'auto',shape:'help',x:R1[3],y:YH,w:196,h:84,name:'Taps 앱 다운로드',sub:'Skips the email, so no fee',rel:'Branch of step 2.1',stage:2,num:'2.1',
+ {k:'h21',st:'auto',shape:'help',x:(R1[3]+R1[4])/2,y:YH,w:196,h:84,name:'Taps 앱 다운로드',sub:'Skips the email, so no fee',rel:'Branch of step 2.1',stage:2,num:'2.1',
   what:'Clients who tap 앱 다운로드 skip the email and go straight to the app. There\'s no lead, so Investing.com isn\'t paid for them.',
   owner:'The client',where:'The bar at the bottom of our page',time:'Instant',
   cnote:{lead:'Good to know:',text:'They still get the app and can join the $700 like anyone else.'},
@@ -837,7 +837,22 @@ var NODES=[
    time:'A few seconds.',
    src:'Yuting (1, 2 Dec); Raine (2 Dec)'
   }},
- {k:'n31',id:'3.1',st:'auto',shape:'box',x:R1[4],y:Y1,w:172,h:112,name:'Downloads the TMGM app',sub:'From Google Play',title:'Client downloads the TMGM app',
+ {k:'n23',id:'2.3',st:'auto',shape:'box',x:R1[4],y:Y1,w:172,h:112,name:'Gets our follow-up email',sub:'Sent by our CRM',title:'Our CRM sends the client a follow-up email',
+  what:'Once the email is in, our CRM sends the client a follow-up email automatically. The page takes them on to download the app at the same time.',
+  owner:'Automatic, from our CRM',
+  where:'The client\'s inbox',
+  time:'To confirm',
+  cnote:{lead:'To confirm:',text:'What the email says, when it goes out, and whether every lead gets it or only those who ticked [선택].'},
+  src:'Yuting (2 Dec)',
+  pop:{
+   what:'Once the email is in, our CRM sends the client a follow-up email automatically. The page takes them on to download the app at the same time.',
+   note:{lead:'To confirm',t:'What the email says, when it goes out, and whether every lead gets it or only those who ticked [선택], the marketing tick box.'},
+   owner:'Automatic, from our CRM. Already set up, Yuting says.',
+   where:'The client\'s inbox.',
+   time:'To confirm.',
+   src:'Yuting (2 Dec)'
+  }},
+ {k:'n31',id:'3.1',st:'auto',shape:'box',x:R1[5],y:Y1,w:172,h:112,name:'Downloads the TMGM app',sub:'From Google Play',title:'Client downloads the TMGM app',
   what:'Both ways lead to the OneLink, which takes Android users to Google Play to download the TMGM app.',
   owner:'Automatic, through the OneLink',
   where:'Google Play',
@@ -852,14 +867,14 @@ var NODES=[
    time:'A minute or two.',
    src:'Raine (26 Nov, 2 Dec); Yuting (2 Dec)'
   }},
- {k:'n32',id:'3.2',st:'auto',shape:'box',x:R1[5],y:Y1,w:172,h:112,name:'App opens on the $700 page',sub:'Set in the OneLink',title:'The app opens on the $700 cashback page',
+ {k:'n32',id:'3.2',st:'auto',shape:'box',x:R1[0],y:Y2,w:172,h:112,name:'App opens on the $700 page',sub:'Set in the OneLink',title:'The app opens on the $700 cashback page',
   what:'Once the app is installed, the OneLink opens it on the $700 cashback page, so the client lands on the offer they came for.',
   owner:'Raine\'s team, in the OneLink',
   where:'TMGM app',
   time:'Instant, once set up',
   cnote:{lead:'To confirm:',text:'Raine\'s team still needs their tech to set this up.'},
   src:'Raine (2 Dec)'},
- {k:'n41',id:'4.1',st:'auto',shape:'box',x:C[0],y:Y2,w:172,h:112,name:'Signs up, joins the $700',sub:'Then KYC, in the app',title:'Client signs up and joins the $700',
+ {k:'n41',id:'4.1',st:'auto',shape:'box',x:R1[1],y:Y2,w:172,h:112,name:'Signs up, joins the $700',sub:'Then KYC, in the app',title:'Client signs up and joins the $700',
   what:'In the app, the client signs up and joins the $700. Joining takes them to KYC. Deposits made before joining don\'t count toward the $700.',
   owner:'The client',
   where:'TMGM app',
@@ -879,7 +894,7 @@ var NODES=[
    time:'Before the first deposit.',
    src:'Raine (2 Dec); Korea $700 T&C'
   }},
- {k:'lk',st:'none',shape:'leak',x:C[0],y:YL,w:212,h:72,name:'Drops off',sub:'A paid lead, no FTD',rel:'Branch of step 4.1',stage:4,num:'4.1',
+ {k:'lk',st:'none',shape:'leak',x:R1[1],y:YL,w:212,h:72,name:'Drops off',sub:'A paid lead, no FTD',rel:'Branch of step 4.1',stage:4,num:'4.1',
   what:'Some people leave their email but never get the app, or never deposit. Each one still counts as a lead, at US$25.',
   owner:'No set owner yet',where:'Between our page and the first deposit',time:'Not tracked yet',src:'Yuting (2 Dec); Lucas (2 Dec)',
   pop:{
@@ -888,13 +903,13 @@ var NODES=[
     a:['Lead: email at 2.2','Joins the $700 at 4.1','FTD: first deposit at 5.1'],
     b:[{lab:'Stops early',steps:['Never gets the app','A paid lead, no FTD'],leak:1},{lab:'Stops later',steps:['Joins, but no deposit','A paid lead, no FTD'],leak:1}],
     n:'Investing.com is paid for every lead. We count only the FTDs, so the two numbers will differ.'},
-   note:{lead:'Good to know',t:'A follow-up email to each lead is already set up to go out automatically, Yuting confirmed.'},
+   note:{lead:'Good to know',t:'Our CRM\'s automatic follow-up email at 2.3 is the main nudge for these leads.'},
    owner:'No set owner yet.',
    where:'Between our page and the first deposit.',
    time:'Not tracked yet.',
    src:'Yuting (2 Dec); Lucas (2 Dec)'
   }},
- {k:'n51',id:'5.1',st:'auto',shape:'box',x:C[1],y:Y2,w:172,h:112,name:'Makes a new deposit',sub:'$500+ for Tier 1',flag:'FTD counted',title:'Client makes a new deposit',
+ {k:'n51',id:'5.1',st:'auto',shape:'box',x:R1[2],y:Y2,w:172,h:112,name:'Makes a new deposit',sub:'$500+ for Tier 1',flag:'FTD counted',title:'Client makes a new deposit',
   what:'The client makes a new deposit: $500 for Tier 1, $1,500 for Tier 2 or $6,000 for Tier 3. For a new client, this first deposit is their FTD, and the FTD postback goes out.',
   owner:'The client. Raine\'s team sends the FTD postback',
   where:'TMGM app',
@@ -912,7 +927,7 @@ var NODES=[
    time:'Up to the client, by 31 Dec 2026.',
    src:'Korea $700 T&C; Raine (2 Dec)'
   }},
- {k:'n52',id:'5.2',st:'auto',shape:'box',x:C[2],y:Y2,w:172,h:112,name:'Trades the lots',sub:'10, 20 or 120 lots',title:'Client trades the lots',
+ {k:'n52',id:'5.2',st:'auto',shape:'box',x:R1[3],y:Y2,w:172,h:112,name:'Trades the lots',sub:'10, 20 or 120 lots',title:'Client trades the lots',
   what:'The client trades the lots their tier needs: 10 lots for Tier 1, 20 for Tier 2 and 120 for Tier 3.',
   owner:'The client',
   where:'Their TMGM trading account',
@@ -928,7 +943,7 @@ var NODES=[
    time:'By 31 Dec 2026.',
    src:'Korea $700 T&C'
   }},
- {k:'d53',id:'5.3',st:'manual',shape:'dia',x:C[3],y:Y2,w:160,h:120,name:'Tier reached?',title:'We check if a tier is reached',
+ {k:'d53',id:'5.3',st:'manual',shape:'dia',x:R1[4],y:Y2,w:160,h:120,name:'Tier reached?',title:'We check if a tier is reached',
   what:'We check the client\'s new deposit, net deposit and lots against each tier.',
   owner:'Our team, as the campaign owner',
   where:'Deposit and trading data',
@@ -948,10 +963,10 @@ var NODES=[
    time:'Not known yet.',
    src:'Korea $700 T&C'
   }},
- {k:'h53',st:'auto',shape:'help',x:C[3],y:YL,w:184,h:76,name:'Keeps trading',sub:'Within the promo period',rel:'Branch of step 5.3',stage:5,num:'5.3',
+ {k:'h53',st:'auto',shape:'help',x:R1[4],y:YL,w:184,h:76,name:'Keeps trading',sub:'Within the promo period',rel:'Branch of step 5.3',stage:5,num:'5.3',
   what:'Until a tier is reached, the client keeps depositing and trading, up to 31 Dec 2026.',
   owner:'The client',where:'Their TMGM trading account',time:'Up to 31 Dec 2026',src:'Korea $700 T&C'},
- {k:'n61',id:'5.4',st:'partly',shape:'term',x:C[4],y:Y2,w:180,h:100,name:'Gets cashback',sub:'Up to $700 in total',title:'Client gets the cashback',
+ {k:'n61',id:'5.4',st:'partly',shape:'term',x:R1[5],y:Y2,w:180,h:100,name:'Gets cashback',sub:'Up to $700 in total',title:'Client gets the cashback',
   what:'Once a tier is reached, the cashback is paid into the client\'s trading account: $80 at Tier 1, $200 in total at Tier 2 and $700 in total at Tier 3.',
   owner:'Our team checks, then it\'s paid',
   where:'The client\'s trading account',
@@ -973,25 +988,27 @@ var EDGES=[
  {k:'e2',f:'n12',t:'d21',fs:'right',ts:'left'},
  {k:'e3',f:'d21',t:'n22',fs:'right',ts:'left',lab:'Yes'},
  {k:'e4',f:'d21',t:'h21',fs:'top',ts:'left',br:1,lab:'No'},
- {k:'e5',f:'n22',t:'n31',fs:'right',ts:'left'},
- {k:'e6',f:'h21',t:'n31',fs:'right',ts:'top',br:1},
- {k:'e7',f:'n31',t:'n32',fs:'right',ts:'left'},
- {k:'e8',f:'n32',t:'n41',fs:'bottom',ts:'left',pts:function(a,b){ return [a,{x:a.x,y:YS},{x:XL,y:YS},{x:XL,y:b.y},b]; }},
- {k:'e9',f:'n41',t:'n51',fs:'right',ts:'left'},
+ {k:'e5',f:'n22',t:'n23',fs:'right',ts:'left'},
+ {k:'e6',f:'n23',t:'n31',fs:'right',ts:'left'},
+ {k:'e7',f:'h21',t:'n31',fs:'right',ts:'top',br:1},
+ {k:'e8',f:'n31',t:'n32',fs:'bottom',ts:'left',pts:function(a,b){ return [a,{x:a.x,y:YS},{x:XL,y:YS},{x:XL,y:b.y},b]; }},
+ {k:'e9',f:'n32',t:'n41',fs:'right',ts:'left'},
  {k:'e10',f:'n41',t:'lk',fs:'bottom',ts:'top',lk:1,lab:'No deposit',labDx:58},
- {k:'e11',f:'n51',t:'n52',fs:'right',ts:'left'},
- {k:'e12',f:'n52',t:'d53',fs:'right',ts:'left'},
- {k:'e13',f:'d53',t:'n61',fs:'right',ts:'left',lab:'Yes'},
- {k:'e14',f:'d53',t:'h53',fs:'bottom',ts:'top',br:1,lab:'No'},
- {k:'e15',f:'h53',t:'n52',fs:'left',ts:'bottom',br:1}
+ {k:'e11',f:'n41',t:'n51',fs:'right',ts:'left'},
+ {k:'e12',f:'n51',t:'n52',fs:'right',ts:'left'},
+ {k:'e13',f:'n52',t:'d53',fs:'right',ts:'left'},
+ {k:'e14',f:'d53',t:'n61',fs:'right',ts:'left',lab:'Yes'},
+ {k:'e15',f:'d53',t:'h53',fs:'bottom',ts:'top',br:1,lab:'No'},
+ {k:'e16',f:'h53',t:'n52',fs:'left',ts:'bottom',br:1}
 ];
-var RUN=['e1','e2','e3','e5','e7','e8','e9','e11','e12','e13'];
+var RUN=['e1','e2','e3','e5','e6','e8','e9','e11','e12','e13','e14'];
 var STAGES=[
  {n:1,x0:R1[0]-90,x1:R1[1]+86,y:182},
- {n:2,x0:R1[2]-86,x1:R1[3]+80,y:182},
- {n:3,x0:R1[4]-92,x1:R1[5]+86,y:182},
- {n:4,x0:C[0]-90,x1:C[0]+78,y:528},
- {n:5,x0:C[1]-86,x1:C[4]+90,y:528}
+ {n:2,x0:R1[2]-86,x1:R1[4]+86,y:182},
+ {n:3,x0:R1[5]-92,x1:R1[5]+92,y:182},
+ {n:3,x0:R1[0]-90,x1:R1[0]+86,y:528},
+ {n:4,x0:R1[1]-86,x1:R1[1]+86,y:528},
+ {n:5,x0:R1[2]-86,x1:R1[5]+90,y:528}
 ];
 var NM={}, EM={};
 
@@ -1177,6 +1194,8 @@ var GLOSS={
  'OneLink':{t:'Raine\'s app download link. It takes the client to download the TMGM app, then opens the app on a set page, here the $700 cashback page.',
   p:'The test runs on the Investing.com Android app only, so the OneLink sends clients to Google Play.',
   src:'Raine (26 Nov, 2 Dec)'},
+ 'CRM':{t:'Our client records system. It sends the automatic follow-up email to each lead at 2.3.',
+  src:'Yuting (2 Dec)'},
  'Korea-only':{t:'The current $700 page only opens in Korea. Visitors from anywhere else are sent to their own region\'s page.',
   p:'The Investing.com page keeps the same rule, on its own URL.',
   src:'The Korea $700 page (12 Nov); Lucas (14 Nov)'},
@@ -1455,8 +1474,8 @@ Array.prototype.forEach.call(document.querySelectorAll('.ui-item.is-pending'),fu
 /* ---------- one slide per stage, under the full journey ---------- */
 var STG=[
  {n:1,cards:['n11','n12'],t:'How a client finds our page',s:'A Korean user taps Trade Now in the Investing.com Android app, and lands on our page with Investing.com\'s subID in the link.',prev:null,next:'d21'},
- {n:2,cards:['d21','n22'],t:'Email, or straight to the app',s:'Leaving an email is the lead Investing.com is paid for, at US$25. Tapping 앱 다운로드 skips it, so there\'s no fee.',prev:'n12',next:'n31'},
- {n:3,cards:['n31','n32'],t:'Getting the TMGM app',s:'Both ways download the TMGM app through the OneLink, and the app opens on the $700 cashback page.',prev:'n22',next:'n41'},
+ {n:2,cards:['d21','n22','n23'],t:'Email, or straight to the app',s:'Leaving an email is the US$25 lead, and our CRM follows up by email. Tapping 앱 다운로드 skips both, so there\'s no fee.',prev:'n12',next:'n31'},
+ {n:3,cards:['n31','n32'],t:'Getting the TMGM app',s:'Both ways download the TMGM app through the OneLink, and the app opens on the $700 cashback page.',prev:'n23',next:'n41'},
  {n:4,cards:['n41'],t:'Joining the $700',s:'In the app, the client signs up and joins the $700, which takes them to KYC. Deposits made before joining don\'t count.',prev:'n32',next:'n51'},
  {n:5,part:1,parts:2,cards:['n51','n52'],t:'From the first deposit to the lots',s:'The client makes a new deposit and trades the lots their tier needs. A new client\'s first deposit is their FTD, and the FTD postback goes out.',prev:'n41',next:'d53'},
  {n:5,part:2,parts:2,cards:['d53','n61'],t:'From the tier check to the cashback',s:'We check deposits and lots against each tier, and the cashback is paid into the client\'s trading account.',prev:'n52',next:null}
