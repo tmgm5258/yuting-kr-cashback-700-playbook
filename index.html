@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Investing.com Korea test: what happens after a client signs up on our page, step by step (internal).">
+<meta name="description" content="Investing.com Korea test: what happens after a client taps Trade Now, step by step (internal).">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Investing.com Korea Playbook</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -196,6 +196,7 @@ button{font:inherit}
 .nd.is-on{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent),0 22px 44px rgba(0,0,0,.45)}
 .nd-b{position:absolute;left:14px;top:-14px;display:inline-flex;align-items:center;gap:7px;padding:3px 10px 3px 3px;border-radius:999px;background:#0C1739;border:1.3px solid rgba(255,255,255,.34);color:#F3F6FF;font-size:13px;font-weight:800;letter-spacing:.02em;line-height:1;font-variant-numeric:tabular-nums;box-shadow:0 0 0 3px #08133A}
 .nd.st-none .nd-b{border-color:rgba(251,191,36,.7);color:#FCD34D}
+.nd-n,.nd-s,.sc-n,.sc-w,.pop h3,.pop p{word-break:keep-all}
 .nd-n{display:block;font-size:17px;font-weight:700;line-height:1.24;letter-spacing:-.005em;color:var(--s-ink);text-wrap:balance}
 .nd-s{display:block;font-size:13.5px;font-weight:500;line-height:1.35;color:var(--s-muted);text-wrap:balance}
 .nd-f{position:absolute;right:16px;bottom:-11px;padding:4px 9px;border-radius:999px;background:#241A03;border:1px solid rgba(251,191,36,.65);color:#FCD34D;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;line-height:1}
@@ -613,20 +614,20 @@ b .term{font-weight:inherit}
       <img src="data:image/png;base64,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" alt="TMGM" width="132" height="33">
       <button type="button" class="ui-hide" id="railHide" aria-controls="rail" aria-expanded="true" aria-label="Hide tabs" title="Hide tabs"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8.5 3.5L4 8l4.5 4.5M12.5 3.5L8 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="ui-rail-region">Investing.com Korea test</div>
-      <div class="ui-rail-sub">South Korea · Korea $700 cashback ·<br>from our ad to the cashback, end to end</div>
-      <div class="ui-prog-label">OP and Compliance to confirm</div>
-      <button type="button" class="ui-prog" id="ckProg" aria-label="OP and Compliance to confirm: 2 of 4 confirmed. The checklist tab comes next."><span class="ui-prog-top"><span class="ui-prog-n" id="ckProgN">2 / 4</span><span class="ui-prog-s">confirmed</span></span><span class="ui-prog-bar"><i id="ckProgBar" style="width:50%"></i></span></button>
+      <div class="ui-rail-sub">South Korea · Korea $700 cashback ·<br>from Trade Now to the cashback, end to end</div>
+      <div class="ui-prog-label">Still to confirm</div>
+      <button type="button" class="ui-prog" id="ckProg" aria-label="Still to confirm: 0 of 5 confirmed. The checklist tab comes next."><span class="ui-prog-top"><span class="ui-prog-n" id="ckProgN">0 / 5</span><span class="ui-prog-s">confirmed</span></span><span class="ui-prog-bar"><i id="ckProgBar" style="width:0%"></i></span></button>
     </div>
     <nav class="ui-list" aria-label="Playbook tabs">
-      <button type="button" class="ui-item is-active" id="tab-summary" aria-current="page" aria-controls="panel-summary"><span class="ui-item-top"><span class="ui-item-name">Client journey</span><span class="ui-chip">1 min</span></span><span class="ui-item-role">After 가입하기, step by step</span></button>
-      <button type="button" class="ui-item is-pending" id="tab-checklist" aria-disabled="true"><span class="ui-item-top"><span class="ui-item-name">To confirm</span><span class="ui-chip is-red">2</span></span><span class="ui-item-role">With OP and Compliance</span></button>
+      <button type="button" class="ui-item is-active" id="tab-summary" aria-current="page" aria-controls="panel-summary"><span class="ui-item-top"><span class="ui-item-name">Client journey</span><span class="ui-chip">1 min</span></span><span class="ui-item-role">From Trade Now, step by step</span></button>
+      <button type="button" class="ui-item is-pending" id="tab-checklist" aria-disabled="true"><span class="ui-item-top"><span class="ui-item-name">To confirm</span><span class="ui-chip is-red">5</span></span><span class="ui-item-role">With OP, Raine and Yuting</span></button>
       <div class="ui-group">Start here</div>
       <button type="button" class="ui-item is-pending" id="tab-p01" aria-disabled="true"><span class="ui-item-top"><span class="ui-item-name">01 About the test</span><span class="ui-chip is-muted">Facts</span></span><span class="ui-item-role">Investing.com Korea, with Yuting</span></button>
       <button type="button" class="ui-item is-pending" id="tab-p02" aria-disabled="true"><span class="ui-item-top"><span class="ui-item-name">02 The $700 cashback</span><span class="ui-chip is-muted">Facts</span></span><span class="ui-item-role">Tiers, T&amp;C and how to opt in</span></button>
       <div class="ui-group">Set it up</div>
       <button type="button" class="ui-item is-pending" id="tab-p03" aria-disabled="true"><span class="ui-item-top"><span class="ui-item-name">03 The landing page</span><span class="ui-chip is-red">1</span></span><span class="ui-item-role">Email only, Korean and English</span></button>
-      <button type="button" class="ui-item is-pending" id="tab-p04" aria-disabled="true"><span class="ui-item-top"><span class="ui-item-name">04 Tracking link</span><span class="ui-chip is-plan">Plan</span></span><span class="ui-item-role">Made by OP, through Jira</span></button>
-      <button type="button" class="ui-item is-pending" id="tab-p05" aria-disabled="true"><span class="ui-item-top"><span class="ui-item-name">05 Compliance</span><span class="ui-chip is-red">1</span></span><span class="ui-item-role">COMPLIANCE-6312, then the ads</span></button>
+      <button type="button" class="ui-item is-pending" id="tab-p04" aria-disabled="true"><span class="ui-item-top"><span class="ui-item-name">04 Tracking</span><span class="ui-chip is-plan">Plan</span></span><span class="ui-item-role">subID, OneLink and postbacks</span></button>
+      <button type="button" class="ui-item is-pending" id="tab-p05" aria-disabled="true"><span class="ui-item-top"><span class="ui-item-name">05 Compliance</span><span class="ui-chip is-red">1</span></span><span class="ui-item-role">COMPLIANCE-6312, final OK pending</span></button>
       <div class="ui-group">Run it</div>
       <button type="button" class="ui-item is-pending" id="tab-p06" aria-disabled="true"><span class="ui-item-top"><span class="ui-item-name">06 Launch steps</span><span class="ui-chip is-plan">Plan</span></span><span class="ui-item-role">Design, build, test on a VPN</span></button>
       <button type="button" class="ui-item is-pending" id="tab-p07" aria-disabled="true"><span class="ui-item-top"><span class="ui-item-name">07 Leads and FTDs</span><span class="ui-chip is-muted">Facts</span></span><span class="ui-item-role">What each side counts</span></button>
@@ -649,7 +650,7 @@ b .term{font-weight:inherit}
         <div class="deck" id="deck">
         <div class="sw" id="sw">
           <div class="sf" id="sf">
-            <div class="sl" id="sl" role="group" aria-label="Slide: what happens after a client taps 가입하기 on our Investing.com page, step by step. Select a step for details.">
+            <div class="sl" id="sl" role="group" aria-label="Slide: what happens after a client taps Trade Now, step by step. Select a step for details.">
               <svg class="sl-svg" id="slSvg" viewBox="0 0 1600 900" width="1600" height="900" aria-hidden="true" focusable="false">
                 <defs>
                   <linearGradient id="gDia" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D2D60"/><stop offset="1" stop-color="#0C1636"/></linearGradient>
@@ -658,12 +659,12 @@ b .term{font-weight:inherit}
                 <g id="gEdges"></g>
                 <g id="gComet"><path class="fc1" id="comet1" filter="url(#fGlow)" d="M0 0"/><path class="fc2" id="comet2" d="M0 0"/></g>
               </svg>
-              <div class="sl-eb">Investing.com Korea test · <b>Client journey</b> · Updated 12 Nov 2026</div>
-              <h1 class="sl-title">What happens after a client taps <span class="term" role="term" tabindex="0" data-term="가입하기" aria-describedby="termTip">가입하기</span></h1>
-              <p class="sl-sub"><em>No password on our page.</em> New clients create one at account opening. Existing clients just log in.</p>
+              <div class="sl-eb">Investing.com Korea test · <b>Client journey</b> · Updated 2 Dec 2026</div>
+              <h1 class="sl-title">What happens after a client taps <span class="term" role="term" tabindex="0" data-term="Trade Now" aria-describedby="termTip">Trade Now</span></h1>
+              <p class="sl-sub"><em>Waiting on the contract and payment.</em> Investing.com is paid US$25 for each new email on our page.</p>
               <img class="sl-logo" src="data:image/png;base64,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" alt="TMGM" width="132" height="33">
               <div class="sl-legend" id="slLegend" aria-label="Key"></div>
-              <div class="sl-foot"><span><b>Click any step</b> for details. <b>Click any underlined word</b> to read and copy its note. Investing.com counts a lead at 2.1. We count an FTD at 5.1.</span><span>Sources: Yuting, Lucas, OP and the $700 T&amp;C, Oct to 12 Nov 2026</span></div>
+              <div class="sl-foot"><span><b>Click any step</b> for details. <b>Click any underlined word</b> to read and copy its note. Investing.com counts a lead at 2.2. We count an FTD at 5.1.</span><span>Sources: Yuting, Raine, Lucas, OP and the $700 T&amp;C, Oct to 2 Dec 2026</span></div>
               <div class="pop" id="pop" role="region" aria-labelledby="popName" aria-live="polite" hidden>
                 <button type="button" class="pop-x" id="popX" aria-label="Close"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
                 <div class="pop-top"><span class="pop-num" id="popNum"></span><span class="pop-chip" id="popChip"></span></div>
@@ -747,170 +748,169 @@ if('ResizeObserver' in window) new ResizeObserver(fit).observe(wrap);
 window.addEventListener('resize',fit);
 
 /* ---------- the client journey: 11 steps, plus the branches ---------- */
-var STAGE={1:'See the ad',2:'Sign up',3:'Account',4:'Opt in',5:'Cashback'};
+var STAGE={1:'Trade Now',2:'Our page',3:'Get the app',4:'Join',5:'Cashback'};
 var LABEL={auto:'Automatic',partly:'Partly automatic',manual:'Manual',none:'No set owner',dec:'Decision'};
 /* status: an icon on a coloured token (bolt on green, person and bolt on blue, person on red); text stays white */
 var COLOR={auto:'#F3F6FF',partly:'#F3F6FF',manual:'#F3F6FF',none:'#FBBF24',dec:'#C9D5F0'};
-var R1=[145.5,407.3,669.1,930.9,1192.7,1454.5];   /* row 1: 6 steps, from our ad to the client portal */
-var C=[145.5,472.8,800,1127.3,1454.5];            /* row 2: 5 steps, from opting in to the $700 to the cashback */
+var R1=[145.5,407.3,669.1,930.9,1192.7,1454.5];   /* row 1: 6 steps, from Trade Now to the $700 page in the app */
+var C=[145.5,472.8,800,1127.3,1454.5];            /* row 2: 5 steps, from joining the $700 to the cashback */
 var R=C;
 var YH=278,Y1=412,Y2=652,YL=800,YS=508,XL=30;
 
 var NODES=[
- {k:'n11',id:'1.1',st:'auto',shape:'term',x:R1[0],y:Y1,w:180,h:100,name:'Taps our ad',sub:'In the Investing.com app',title:'Client taps our ad',
-  what:'A Korean user sees our $700 cashback ad inside the Investing.com Android app and taps it.',
-  owner:'The client. Investing.com shows the ad',
+ {k:'n11',id:'1.1',st:'auto',shape:'term',x:R1[0],y:Y1,w:196,h:100,name:'Taps Trade Now',sub:'Investing.com app',title:'Client taps Trade Now',
+  what:'A Korean user taps the Trade Now button inside the Investing.com Android app.',
+  owner:'The client. Investing.com shows the button',
   where:'Investing.com Android app',
   time:'Instant',
-  src:'Yuting (Oct)',
+  src:'Yuting (20, 26 Nov)',
   pop:{
-   what:'A Korean user sees our $700 cashback ad inside the Investing.com Android app and taps it.',
-   note:{lead:'Good to know',t:'The ad banners will need their own Compliance review once they\'re designed, after the landing page review in COMPLIANCE-6312.'},
-   owner:'The client. Investing.com shows the ad.',
+   what:'A Korean user taps the Trade Now button inside the Investing.com Android app.',
+   note:{lead:'Good to know',t:'No ad banner is needed for this test. Investing.com sends clients to our page through its own Trade Now button.'},
+   owner:'The client. Investing.com shows the button.',
    where:'Investing.com Android app.',
    time:'Instant.',
-   src:'Yuting (Oct)'
+   src:'Yuting (20, 26 Nov)'
   }},
- {k:'n12',id:'1.2',st:'auto',shape:'box',x:R1[1],y:Y1,w:172,h:112,name:'Lands on our page',sub:'Made for Investing.com',title:'Client lands on our Korean page',
-  what:'The ad opens a Korean page we made just for Investing.com, separate from our usual $700 page. Its tracking link tells us the visit came from Investing.com. See how it looks on our prototype page.',
-  owner:'Automatic, through OP\'s tracking link',
-  where:'A separate Korean page, with its own URL',
+ {k:'n12',id:'1.2',st:'auto',shape:'box',x:R1[1],y:Y1,w:172,h:112,name:'Lands on our page',sub:'Their subID in the link',title:'Client lands on our Korean page',
+  what:'The button opens a Korean page we made just for Investing.com. Investing.com adds its subID to the link, and we send it back in the postbacks. See how it looks on our prototype page.',
+  owner:'Automatic, through Investing.com\'s link',
+  where:'lnd.tmgm.com/investing-kr-cashback-700',
   time:'Instant',
-  src:'Khai Xuan, OP (12 Nov); Yuting (11 Nov); Lucas (14 Nov)',
+  src:'Elina, OP (26 Nov); Yuting (1 Dec)',
   pop:{
-   what:'The ad opens a Korean page we made just for Investing.com, separate from our usual $700 page. Its tracking link tells us the visit came from Investing.com. See how it looks on our prototype page.',
+   what:'The button opens a Korean page we made just for Investing.com. Investing.com adds its subID to the link, and we send it back in the postbacks. See how it looks on our prototype page.',
    waysH:'What\'s on the page',
    ways:[
     {h:'The offer',t:'Up to $700 cashback, in three tiers.'},
-    {h:'One field',t:'Just the email, then the 가입하기 button. No password.'},
-    {h:'The fine print',t:'A consent line under the button, and the Korean disclaimer at the bottom.'}
+    {h:'The email form',t:'One email field, two tick boxes, then 가입하기.'},
+    {h:'The 앱 다운로드 bar',t:'Fixed at the bottom of the screen, straight to the app.'}
    ],
-   note:{lead:'Good to know',t:'It gets its own URL, with the same Korea-only rule as the current $700 page. We send OP the design request, and they build it.'},
-   owner:'Automatic, through OP\'s tracking link.',
-   where:'A separate Korean page, built by OP from our design.',
+   note:{lead:'Good to know',t:'It has its own URL, with the same Korea-only rule as the current $700 page. OP designs and builds it, through MKTOP-13459.'},
+   owner:'Automatic, through Investing.com\'s link.',
+   where:'lnd.tmgm.com/investing-kr-cashback-700, built by OP.',
    time:'Instant.',
-   src:'Khai Xuan, OP (12 Nov); Yuting (11 Nov); Lucas (14 Nov)'
+   src:'Elina, OP (26 Nov); Yuting (1 Dec); Lucas (26 Nov)'
   }},
- {k:'n21',id:'2.1',st:'auto',shape:'box',x:R1[2],y:Y1,w:172,h:112,name:'Enters email, taps 가입하기',sub:'One field, no password',flag:'Lead counted',title:'Client enters their email and taps 가입하기',
-  what:'The client enters their email and taps 가입하기. There\'s no password on our page, so signing up takes one step. This is where Investing.com counts a lead.',
+ {k:'d21',id:'2.1',st:'auto',shape:'dia',x:R1[2],y:Y1,w:160,h:120,name:'Leaves their email?',title:'Client picks: email or straight to the app',
+  what:'On our page, the client either leaves their email, or taps 앱 다운로드 to go straight to the app.',
   owner:'The client',
   where:'Our Investing.com page',
   time:'A few seconds',
-  cnote:{lead:'To confirm:',text:'Whether the consent line under the button is enough, or Compliance wants a tick box. It\'s in COMPLIANCE-6312.'},
-  src:'Lucas (12 Nov); Khai Xuan, OP (12 Nov)',
+  src:'Yuting (2 Dec)',
   pop:{
-   what:'The client enters their email and taps 가입하기. There\'s no password on our page, so signing up takes one step. This is where Investing.com counts a lead.',
-   waysH:'Why email only',
-   ways:[
-    {h:'Quick on a phone',t:'One field to fill in, right at the top of the page.'},
-    {h:'Enough to route them',t:'We use the email to check if they\'re new to TMGM.'},
-    {h:'What we can\'t offer',t:'Phone number, Google or Apple sign-up. OP checked with Elina.'}
-   ],
-   note:{lead:'To confirm with Compliance',t:'Whether the consent line under the button is enough, or we need a tick box. It\'s in COMPLIANCE-6312.'},
+   w:640,
+   what:'The client picks one of two ways on our page.',
+   fl:{h:'Two ways from here',
+    a:['Lands on our page','Picks email or app','Downloads the TMGM app'],
+    b:[{lab:'Email',steps:['Email, ticks, 가입하기','A lead: US$25']},{lab:'앱 다운로드',steps:['Straight to the app','No lead, no fee']}],
+    n:'Both end up downloading the TMGM app. Only the email way counts as a lead.'},
    owner:'The client.',
    where:'Our Investing.com page.',
    time:'A few seconds.',
-   src:'Lucas (12 Nov); Khai Xuan, OP (12 Nov)'
+   src:'Yuting (2 Dec)'
   }},
- {k:'d22',id:'2.2',st:'auto',shape:'dia',x:R1[3],y:Y1,w:160,h:120,name:'New to TMGM?',title:'We check if the client is new to TMGM',
-  what:'We check the email against our CRM. New clients go to account opening, and existing clients go to the client portal.',
-  owner:'Automatic, from our CRM',
-  where:'Our CRM',
-  time:'Instant',
-  src:'Lucas (12 Nov)',
+ {k:'h21',st:'auto',shape:'help',x:R1[3],y:YH,w:196,h:84,name:'Taps 앱 다운로드',sub:'Skips the email, so no fee',rel:'Branch of step 2.1',stage:2,num:'2.1',
+  what:'Clients who tap 앱 다운로드 skip the email and go straight to the app. There\'s no lead, so Investing.com isn\'t paid for them.',
+  owner:'The client',where:'The bar at the bottom of our page',time:'Instant',
+  cnote:{lead:'Good to know:',text:'They still get the app and can join the $700 like anyone else.'},
+  src:'Yuting (2 Dec)'},
+ {k:'n22',id:'2.2',st:'none',shape:'box',x:R1[3],y:Y1,w:172,h:112,name:'Leaves email, taps 가입하기',sub:'After ticking [필수]',flag:'Lead counted',title:'Client leaves their email and taps 가입하기',
+  what:'The client enters their email, ticks [필수] and taps 가입하기. This is the lead Investing.com is paid for: US$25 for each new email. The Lead postback goes out, and the page takes them straight to download the app.',
+  owner:'No set owner yet for the Lead postback: OP or Raine\'s H5 tech',
+  where:'Our Investing.com page',
+  time:'A few seconds',
+  cnote:{lead:'To confirm:',text:'Who builds the Lead postback, OP or Raine\'s H5 tech. With Deborah, Yuting is checking the user_id format and whether existing TMGM clients count.'},
+  src:'Yuting (1, 2 Dec); Raine (2 Dec)',
   pop:{
-   w:640,
-   what:'We check the email against our CRM, and send the client one of two ways.',
-   fl:{h:'Two ways from here',
-    a:['Client taps 가입하기','We check the email in our CRM','Sent the right way'],
-    b:[{lab:'New to TMGM',steps:['Account opening','Creates a password']},{lab:'Already a client',steps:['Client portal','Logs in as usual']}],
-    n:'Both end up in the client portal, where they opt in to the $700 and deposit.'},
-   owner:'Automatic, from our CRM.',
-   where:'Our CRM.',
-   time:'Instant.',
-   src:'Lucas (12 Nov)'
+   what:'The client enters their email, ticks [필수] and taps 가입하기. This is the lead Investing.com is paid for: US$25 for each new email, with duplicates removed.',
+   waysH:'What happens behind the button',
+   ways:[
+    {h:'A lead ID',t:'Each new email gets its own ID. The same email again keeps the same ID.'},
+    {h:'New emails only',t:'Duplicates are removed. If existing TMGM clients don\'t count, we check the email against our client records before sending the postback.'},
+    {h:'Saved with the subID',t:'Along with the tick boxes, so the FTD can be linked back to this lead later.'},
+    {h:'The Lead postback',t:'Sent to Investing.com straight away, with the lead ID and the subID.'}
+   ],
+   note:{lead:'To confirm',t:'Who builds the Lead postback, OP or Raine\'s H5 tech. With Deborah, Yuting is checking the user_id format and whether existing TMGM clients count.'},
+   owner:'No set owner yet for the Lead postback: OP or Raine\'s H5 tech.',
+   where:'Our Investing.com page.',
+   time:'A few seconds.',
+   src:'Yuting (1, 2 Dec); Raine (2 Dec)'
   }},
- {k:'h22',st:'auto',shape:'help',x:R1[4],y:YH,w:196,h:84,name:'Logs in to the client portal',sub:'With their own password',rel:'Branch of step 2.2',stage:3,num:'2.2',
-  what:'Clients already with TMGM skip account opening. They go to the client portal and log in with the password they already have.',
-  owner:'The client',where:'portal.tmgm.com/login',time:'Up to the client',
-  cnote:{lead:'Good to know:',text:'They can opt in to the $700 too, as long as they meet its T&C.'},
-  src:'Lucas (12 Nov)'},
- {k:'n31',id:'3.1',st:'auto',shape:'box',x:R1[4],y:Y1,w:172,h:112,name:'Opens a live account',sub:'Creates a password, verifies ID',title:'New client opens a live account',
-  what:'New clients go to our usual account opening. This is where they fill in their details, create their password and verify their ID. The email they entered on our page carries over.',
+ {k:'n31',id:'3.1',st:'auto',shape:'box',x:R1[4],y:Y1,w:172,h:112,name:'Downloads the TMGM app',sub:'From Google Play',title:'Client downloads the TMGM app',
+  what:'Both ways lead to the OneLink, which takes Android users to Google Play to download the TMGM app.',
+  owner:'Automatic, through the OneLink',
+  where:'Google Play',
+  time:'A minute or two',
+  cnote:{lead:'Good to know:',text:'The test runs on the Investing.com Android app only, so the iOS App Store issue doesn\'t affect it.'},
+  src:'Raine (26 Nov, 2 Dec); Yuting (2 Dec)',
+  pop:{
+   what:'Both ways lead to the OneLink, which takes the client to download the TMGM app.',
+   note:{lead:'Android only',t:'The test runs on the Investing.com Android app only, so clients download from Google Play. The TMGM iOS app being out of the App Store since 1 Dec doesn\'t affect it.'},
+   owner:'Automatic, through the OneLink.',
+   where:'Google Play.',
+   time:'A minute or two.',
+   src:'Raine (26 Nov, 2 Dec); Yuting (2 Dec)'
+  }},
+ {k:'n32',id:'3.2',st:'auto',shape:'box',x:R1[5],y:Y1,w:172,h:112,name:'App opens on the $700 page',sub:'Set in the OneLink',title:'The app opens on the $700 cashback page',
+  what:'Once the app is installed, the OneLink opens it on the $700 cashback page, so the client lands on the offer they came for.',
+  owner:'Raine\'s team, in the OneLink',
+  where:'TMGM app',
+  time:'Instant, once set up',
+  cnote:{lead:'To confirm:',text:'Raine\'s team still needs their tech to set this up.'},
+  src:'Raine (2 Dec)'},
+ {k:'n41',id:'4.1',st:'auto',shape:'box',x:C[0],y:Y2,w:172,h:112,name:'Signs up, joins the $700',sub:'Then KYC, in the app',title:'Client signs up and joins the $700',
+  what:'In the app, the client signs up and joins the $700. Joining takes them to KYC. Deposits made before joining don\'t count toward the $700.',
   owner:'The client',
-  where:'portal.tmgm.com/register',
-  time:'Up to the client',
-  cnote:{lead:'To confirm:',text:'Which screens the client sees after our page. OP to check.'},
-  src:'Lucas (12, 14 Nov); TMGM Academy',
+  where:'TMGM app',
+  time:'Before the first deposit',
+  src:'Raine (2 Dec); Korea $700 T&C',
   pop:{
-   what:'New clients go to our usual account opening. This is where the password comes in.',
+   what:'In the app, the client signs up and joins the $700, before their first deposit.',
    waysH:'What the client does',
    ways:[
-    {h:'Fills in their details',t:'Name, country and phone number. Their email carries over from our page.'},
-    {h:'Creates a password',t:'With a security question. It\'s what they use to log in to the client portal from then on.'},
-    {h:'Verifies their ID',t:'The usual KYC check: an ID such as a passport or driver\'s licence, with proof of address.'}
+    {h:'Signs up',t:'Opens their TMGM account in the app.'},
+    {h:'Joins the $700',t:'From the $700 cashback page the app opened on.'},
+    {h:'Completes KYC',t:'Joining the $700 takes them to the usual ID check.'}
    ],
-   note:{lead:'To confirm with OP',t:'Which screens the client sees after our page.'},
+   note:{lead:'Good to know',t:'Deposits made before joining don\'t count toward the $700, so joining comes first.'},
    owner:'The client.',
-   where:'portal.tmgm.com/register',
-   time:'Up to the client.',
-   src:'Lucas (12, 14 Nov); TMGM Academy, opening a trading account'
-  }},
- {k:'n32',id:'3.2',st:'auto',shape:'box',x:R1[5],y:Y1,w:172,h:112,name:'In the client portal',sub:'New and existing clients',title:'Client is in the client portal',
-  what:'Once the account is ready, new and existing clients end up in the same place: the client portal, where they opt in to the $700 and deposit.',
-  owner:'Automatic, once the account is ready',
-  where:'portal.tmgm.com/login',
-  time:'Once the account is ready',
-  src:'Lucas (12 Nov); tmgm.com (login link)'},
- {k:'n41',id:'4.1',st:'auto',shape:'box',x:C[0],y:Y2,w:172,h:112,name:'Opts in to the $700',sub:'Before the first deposit',title:'Client opts in to the $700',
-  what:'Signing up on our page doesn\'t join the $700. The client opts in themselves, in the client portal or the TMGM app, before depositing, because deposits made before opting in don\'t count.',
-  owner:'The client',
-  where:'Client portal or TMGM app',
-  time:'Before the first deposit',
-  src:'Lucas (14 Nov); Korea $700 page and T&C',
-  pop:{
-   what:'Signing up on our page doesn\'t join the $700. The client opts in themselves before depositing, because deposits made before opting in don\'t count.',
-   waysH:'Two ways to opt in',
-   ways:[
-    {h:'In the client portal',t:'They opt in to the $700 once they\'re logged in.'},
-    {h:'In the TMGM app',t:'They can opt in from the app too.'}
-   ],
-   note:{lead:'Good to know',t:'The follow-up email is a good place to remind clients to opt in before they deposit.'},
-   owner:'The client.',
-   where:'Client portal or TMGM app.',
+   where:'TMGM app.',
    time:'Before the first deposit.',
-   src:'Lucas (14 Nov); Korea $700 page and T&C'
+   src:'Raine (2 Dec); Korea $700 T&C'
   }},
- {k:'lk',st:'none',shape:'leak',x:C[0],y:YL,w:212,h:72,name:'Drops off',sub:'A lead, but no FTD',rel:'Branch of step 4.1',stage:4,num:'4.1',
-  what:'Some people who sign up never deposit. Investing.com still counts them as leads, but they don\'t become FTDs. Some leads stop even earlier, at account opening.',
-  owner:'No set owner yet',where:'Between sign-up and the first deposit',time:'Not tracked yet',src:'Lucas (12 Nov)',
+ {k:'lk',st:'none',shape:'leak',x:C[0],y:YL,w:212,h:72,name:'Drops off',sub:'A paid lead, no FTD',rel:'Branch of step 4.1',stage:4,num:'4.1',
+  what:'Some people leave their email but never get the app, or never deposit. Each one still counts as a lead, at US$25.',
+  owner:'No set owner yet',where:'Between our page and the first deposit',time:'Not tracked yet',src:'Yuting (2 Dec); Lucas (2 Dec)',
   pop:{
-   what:'Not everyone who signs up becomes a depositing client, and nobody is set to follow them up for this test yet.',
+   what:'Not every lead becomes a depositing client, and nobody is set to follow them up for this test yet.',
    fl:{h:'From lead to FTD',
-    a:['Lead: email sent at 2.1','Account opened at 3.1','FTD: first deposit at 5.1'],
-    b:[{lab:'Stops early',steps:['Doesn\'t finish account opening','A lead, no FTD'],leak:1},{lab:'Stops later',steps:['Opens an account, no deposit','A lead, no FTD'],leak:1}],
-    n:'Investing.com counts all of these as leads. We count only the FTDs, so the two numbers will differ.'},
+    a:['Lead: email at 2.2','Joins the $700 at 4.1','FTD: first deposit at 5.1'],
+    b:[{lab:'Stops early',steps:['Never gets the app','A paid lead, no FTD'],leak:1},{lab:'Stops later',steps:['Joins, but no deposit','A paid lead, no FTD'],leak:1}],
+    n:'Investing.com is paid for every lead. We count only the FTDs, so the two numbers will differ.'},
+   note:{lead:'Good to know',t:'A follow-up email to each lead is already set up to go out automatically, Yuting confirmed.'},
    owner:'No set owner yet.',
-   where:'Between sign-up and the first deposit.',
+   where:'Between our page and the first deposit.',
    time:'Not tracked yet.',
-   src:'Lucas (12 Nov)'
+   src:'Yuting (2 Dec); Lucas (2 Dec)'
   }},
  {k:'n51',id:'5.1',st:'auto',shape:'box',x:C[1],y:Y2,w:172,h:112,name:'Makes a new deposit',sub:'$500+ for Tier 1',flag:'FTD counted',title:'Client makes a new deposit',
-  what:'The client makes a new deposit: $500 for Tier 1, $1,500 for Tier 2 or $6,000 for Tier 3. For a new client, this first deposit is their FTD.',
-  owner:'The client',
-  where:'Client portal or TMGM app',
+  what:'The client makes a new deposit: $500 for Tier 1, $1,500 for Tier 2 or $6,000 for Tier 3. For a new client, this first deposit is their FTD, and the FTD postback goes out.',
+  owner:'The client. Raine\'s team sends the FTD postback',
+  where:'TMGM app',
   time:'Up to the client, by 31 Dec 2026',
-  src:'Korea $700 T&C',
+  cnote:{lead:'To confirm:',text:'FTD postbacks go only to accounts matched to a lead by the same email. Yuting is confirming with Deborah, and Raine is checking the match.'},
+  src:'Korea $700 T&C; Raine (2 Dec)',
   pop:{
    what:'The client makes a new deposit. For a new client, this first deposit is their FTD, the result we look at for this test.',
    tl:{h:'New deposit for each tier',
     items:[{d:'Tier 1',t:'$500'},{d:'Tier 2',t:'$1,500'},{d:'Tier 3',t:'$6,000'}],
     n:'For each tier, net deposit also has to stay at or above the same amount.'},
-   note:{lead:'FTD counted here',t:'Investing.com counts the lead earlier, at step 2.1. Some leads never get this far.'},
-   owner:'The client.',
-   where:'Client portal or TMGM app.',
+   note:{lead:'FTD postback',t:'Sent to Investing.com with the same lead ID and subID as the lead, for accounts matched to a lead by the same email. Yuting is confirming this with Deborah.'},
+   owner:'The client. Raine\'s team sends the FTD postback.',
+   where:'TMGM app.',
    time:'Up to the client, by 31 Dec 2026.',
-   src:'Korea $700 T&C'
+   src:'Korea $700 T&C; Raine (2 Dec)'
   }},
  {k:'n52',id:'5.2',st:'auto',shape:'box',x:C[2],y:Y2,w:172,h:112,name:'Trades the lots',sub:'10, 20 or 120 lots',title:'Client trades the lots',
   what:'The client trades the lots their tier needs: 10 lots for Tier 1, 20 for Tier 2 and 120 for Tier 3.',
@@ -970,12 +970,12 @@ var NODES=[
 ];
 var EDGES=[
  {k:'e1',f:'n11',t:'n12',fs:'right',ts:'left'},
- {k:'e2',f:'n12',t:'n21',fs:'right',ts:'left'},
- {k:'e3',f:'n21',t:'d22',fs:'right',ts:'left'},
- {k:'e4',f:'d22',t:'n31',fs:'right',ts:'left',lab:'Yes'},
- {k:'e5',f:'d22',t:'h22',fs:'top',ts:'left',br:1,lab:'No'},
- {k:'e6',f:'n31',t:'n32',fs:'right',ts:'left'},
- {k:'e7',f:'h22',t:'n32',fs:'right',ts:'top',br:1},
+ {k:'e2',f:'n12',t:'d21',fs:'right',ts:'left'},
+ {k:'e3',f:'d21',t:'n22',fs:'right',ts:'left',lab:'Yes'},
+ {k:'e4',f:'d21',t:'h21',fs:'top',ts:'left',br:1,lab:'No'},
+ {k:'e5',f:'n22',t:'n31',fs:'right',ts:'left'},
+ {k:'e6',f:'h21',t:'n31',fs:'right',ts:'top',br:1},
+ {k:'e7',f:'n31',t:'n32',fs:'right',ts:'left'},
  {k:'e8',f:'n32',t:'n41',fs:'bottom',ts:'left',pts:function(a,b){ return [a,{x:a.x,y:YS},{x:XL,y:YS},{x:XL,y:b.y},b]; }},
  {k:'e9',f:'n41',t:'n51',fs:'right',ts:'left'},
  {k:'e10',f:'n41',t:'lk',fs:'bottom',ts:'top',lk:1,lab:'No deposit',labDx:58},
@@ -985,7 +985,7 @@ var EDGES=[
  {k:'e14',f:'d53',t:'h53',fs:'bottom',ts:'top',br:1,lab:'No'},
  {k:'e15',f:'h53',t:'n52',fs:'left',ts:'bottom',br:1}
 ];
-var RUN=['e1','e2','e3','e4','e6','e8','e9','e11','e12','e13'];
+var RUN=['e1','e2','e3','e5','e7','e8','e9','e11','e12','e13'];
 var STAGES=[
  {n:1,x0:R1[0]-90,x1:R1[1]+86,y:182},
  {n:2,x0:R1[2]-86,x1:R1[3]+80,y:182},
@@ -1080,7 +1080,7 @@ NODES.forEach(function(n,i){
 var note=document.createElement('div');
 note.className='leak-note'; note.setAttribute('aria-hidden','true');
 note.style.left=r1(NM.lk.x+NM.lk.w/2+18)+'px'; note.style.top=NM.lk.y+'px';
-note.innerHTML='<svg viewBox="0 0 30 12"><path d="M29 6H3M8 1L2.5 6 8 11" fill="none" stroke="#FCD34D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>We lose leads here';
+note.innerHTML='<svg viewBox="0 0 30 12"><path d="M29 6H3M8 1L2.5 6 8 11" fill="none" stroke="#FCD34D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Paid leads stop here';
 slide.insertBefore(note,$('pop'));
 
 /* connectors */
@@ -1154,60 +1154,57 @@ function nb(t){ return String(t).replace(/(\d) (?=(Jan|Feb|Mar|Apr|May|Jun|Jul|A
 /* hover notes: anything someone new to the project may need to look up.
    t = what it is, l = short list, p = more context, href = also a link (opens in a new tab), src = where it came from */
 var GLOSS={
- '가입하기':{name:'가입하기 (Sign up)',t:'The button on our Investing.com page. The client taps it after entering their email, and that\'s all we ask for on the page.',
-  p:'There\'s no password on the page. New clients create one at account opening, and existing clients log in with the one they already have.',
-  src:'Lucas (12 Nov)'},
- 'Investing.com':{t:'A financial news site and app. Yuting is running a small paid test on its Korean edition, with our ad shown inside the Investing.com Android app.',
+ 'Trade Now':{t:'The button inside the Investing.com Android app that sends clients to our page. It takes the place of an ad banner, so there\'s no banner to design for this test.',
+  src:'Yuting (20, 26 Nov)'},
+ '가입하기':{name:'가입하기 (Sign up)',t:'The button under the email field on our page. The client taps it after entering their email and ticking [필수].',
+  p:'That\'s when the lead counts. The page then takes them to download the TMGM app.',
+  src:'Lucas (26 Nov); Yuting (2 Dec)'},
+ '앱 다운로드':{name:'앱 다운로드 (Download the app)',t:'The button in the bar fixed at the bottom of our page. It skips the email and goes straight to the OneLink.',
+  p:'There\'s no lead, so Investing.com isn\'t paid for these clients.',
+  src:'Yuting (26 Nov, 2 Dec)'},
+ '[필수]':{name:'[필수] (Required)',t:'The required tick box: the client agrees to the Promotion Terms and Privacy Policy. 가입하기 only works once it\'s ticked.',
+  src:'COMPLIANCE-6312 (Nov)'},
+ '[선택]':{name:'[선택] (Optional)',t:'The optional tick box: the client agrees to get promotions and marketing updates from us.',
+  src:'COMPLIANCE-6312 (Nov)'},
+ 'Investing.com':{t:'A financial news site and app. Yuting is running a small paid test on its Korean edition, through the Trade Now button inside the Investing.com Android app.',
   p:'Mitrade runs a similar page for Investing.com Korea, which Yuting shared as an example on 11 Nov.',
   src:'Yuting (Oct, 11 Nov)'},
- 'tracking link':{t:'The link behind our ad. OP makes it from a Jira request, so we can see which visits and sign-ups came from Investing.com.',
-  p:'Our team owns the Korea $700, so we ask OP for the link and pass it to Yuting.',
-  src:'Lucas (Oct)'},
+ 'subID':{t:'Investing.com\'s tracking code for each click. It comes in on our page link, and we send it back in both postbacks, so they can match each lead and FTD to their click.',
+  src:'Yuting (1 Dec)'},
+ 'postback':{pl:1,t:'An automatic message from our side to Investing.com. There are two: one for each lead, and one for the first deposit (FTD). Each carries our ID for the client and their subID.',
+  p:'Who builds the Lead postback, and how new accounts link back to leads, are still to confirm.',
+  src:'Yuting (1, 2 Dec); Raine (2 Dec)'},
+ 'OneLink':{t:'Raine\'s app download link. It takes the client to download the TMGM app, then opens the app on a set page, here the $700 cashback page.',
+  p:'The test runs on the Investing.com Android app only, so the OneLink sends clients to Google Play.',
+  src:'Raine (26 Nov, 2 Dec)'},
  'Korea-only':{t:'The current $700 page only opens in Korea. Visitors from anywhere else are sent to their own region\'s page.',
   p:'The Investing.com page keeps the same rule, on its own URL.',
   src:'The Korea $700 page (12 Nov); Lucas (14 Nov)'},
- 'lead':{pl:1,t:'What Investing.com counts: someone who submits their email on our page. A lead isn\'t a client yet.',
-  p:'Some leads stop at account opening, and some open an account but never deposit. Investing.com\'s cost per lead isn\'t known yet.',
-  src:'Lucas (12 Nov)'},
+ 'lead':{pl:1,t:'What Investing.com is paid for: each new email submitted on our page, at US$25. Duplicates are removed.',
+  p:'A lead isn\'t a client yet. Some never get the app, and some join but never deposit. Whether existing TMGM clients count is still to confirm with Deborah.',
+  src:'Yuting (2 Dec)'},
  'FTD':{pl:1,t:'First-time deposit: a new client\'s first deposit with TMGM. It\'s how we count new clients, and the result we look at for this test.',
   p:'An existing client\'s new deposit can still count toward the $700, but it\'s only an FTD if it\'s their first deposit with TMGM.',
   src:'Our Korea promotion reports'},
- 'CRM':{t:'Our client records. When a client taps 가입하기, we look up their email here to see if they\'re new to TMGM.',
-  src:'Lucas (12 Nov)'},
- 'client portal':{href:'https://portal.tmgm.com/login?language=ko',
-  t:'Where TMGM clients log in to manage their account. It\'s where they opt in to the $700 and make deposits.',
-  p:'Existing clients log in with the password they already have. New clients use the one they create at account opening.',
-  src:'tmgm.com (login link); Korea $700 page and T&C'},
- 'portal.tmgm.com/login':{name:'Client portal',href:'https://portal.tmgm.com/login?language=ko',
-  t:'Where TMGM clients log in to manage their account. It\'s where they opt in to the $700 and make deposits.',
-  p:'Existing clients log in with the password they already have. New clients use the one they create at account opening.',
-  src:'tmgm.com (login link); Korea $700 page and T&C'},
- 'account opening':{href:'https://portal.tmgm.com/register',
-  t:'TMGM\'s usual sign-up for a live account, also called the KYC funnel. The client:',
-  l:['Fills in their details: name, email, country and phone number','Sets a password and a security question','Verifies their ID, such as a passport or driver\'s licence, with proof of address'],
-  p:'Their email from our page carries over. Which screens they see after our page is with OP to confirm.',
-  src:'TMGM Academy, opening a trading account; Lucas (12 Nov)'},
- 'portal.tmgm.com/register':{name:'Account opening',href:'https://portal.tmgm.com/register',
-  t:'TMGM\'s usual sign-up for a live account, also called the KYC funnel. The client:',
-  l:['Fills in their details: name, email, country and phone number','Sets a password and a security question','Verifies their ID, such as a passport or driver\'s licence, with proof of address'],
-  p:'Their email from our page carries over. Which screens they see after our page is with OP to confirm.',
-  src:'TMGM Academy, opening a trading account; Lucas (12 Nov)'},
- 'KYC':{href:'https://portal.tmgm.com/register',
-  t:'Know your customer: the ID checks every client goes through to open a live account, with an ID such as a passport or driver\'s licence, and proof of address.',
-  src:'TMGM Academy, opening a trading account'},
+ 'KYC':{t:'Know your customer: the ID checks every client goes through to open a live account, with an ID such as a passport or driver\'s licence, and proof of address.',
+  p:'In the app, joining the $700 takes the client to KYC.',
+  src:'TMGM Academy, opening a trading account; Raine (2 Dec)'},
  'net deposit':{t:'Deposits minus withdrawals. For each tier, the client\'s net deposit has to stay at or above the tier\'s amount: $500, $1,500 or $6,000.',
   src:'Korea $700 T&C'},
  'lot':{pl:1,t:'The unit of trade size. Each tier needs a set number of lots, traded by 31 Dec 2026: 10 for Tier 1, 20 for Tier 2 and 120 for Tier 3.',
   src:'Korea $700 T&C'},
  'COMPLIANCE-6312':{name:'COMPLIANCE-6312',href:'https://thebidgroup.atlassian.net/servicedesk/customer/portal/56/COMPLIANCE-6312',
-  t:'Our Compliance ticket for this landing page, raised on 12 Nov and shared with Wicky, Edwin and Yuting. It covers:',
-  l:['The consent line under the form, or a tick box','The Korean disclaimer','Showing the Investing.com logo on the page'],
-  p:'The ad banners will need their own review once they\'re designed.',
-  src:'Lucas (12 Nov)'},
- 'prototype page':{name:'Prototype page',href:'https://tmgm5258.github.io/yuting-kr-cashback-700/',
+  t:'Our Compliance ticket for this landing page, raised on 12 Nov. Compliance OK\'d the copy with a few small changes, which are now on the page:',
+  l:['Two tick boxes, required and optional, in place of the consent line','A new line in the Korean disclaimer'],
+  p:'The final OK is still pending.',
+  src:'Lucas (12, 26 Nov)'},
+ 'MKTOP-13459':{name:'MKTOP-13459',href:'https://thebidgroup.atlassian.net/servicedesk/customer/portal/57/MKTOP-13459',
+  t:'Our OP ticket for the landing page. OP designs and builds the page from it.',
+  src:'Wicky (13 Nov); Lucas (27 Nov)'},
+ 'prototype page':{name:'Prototype page',href:'https://tmgm5258.github.io/investing-kr-cashback-700/',
   t:'Our clickable draft of the Investing.com page, in Korean with a switch to English. It\'s for review, so the form doesn\'t send or save anything.',
-  p:'OP builds the live page from the final design, once Compliance has reviewed it in COMPLIANCE-6312.',
-  src:'Lucas (12 Nov)'}
+  p:'OP\'s designer shared the first design, based on it, on 1 Dec.',
+  src:'Lucas (26 Nov); Elina, OP (1 Dec)'}
 };
 /* one pass over the text, longest names first, so a note never lands inside another note.
    Pass the same "used" object for several pieces of one card, so each word is underlined once per card */
@@ -1457,17 +1454,17 @@ Array.prototype.forEach.call(document.querySelectorAll('.ui-item.is-pending'),fu
 
 /* ---------- one slide per stage, under the full journey ---------- */
 var STG=[
- {n:1,cards:['n11','n12'],t:'How a client finds our page',s:'A Korean user taps our $700 ad in the Investing.com app, and lands on a page made just for Investing.com.',prev:null,next:'n21'},
- {n:2,cards:['n21','d22'],t:'One email, then two ways',s:'The client enters only their email and taps 가입하기. We check our CRM to see if they\'re new to TMGM.',prev:'n12',next:'n31'},
- {n:3,cards:['n31','n32'],t:'Where the password comes in',s:'New clients create their password at account opening. Existing clients log in with the one they have.',prev:'d22',next:'n41'},
- {n:4,cards:['n41'],t:'Opting in to the $700',s:'Signing up on our page doesn\'t join the $700. The client opts in themselves in the client portal or the app, before their first deposit.',prev:'n32',next:'n51'},
- {n:5,part:1,parts:2,cards:['n51','n52'],t:'From the first deposit to the lots',s:'The client makes a new deposit and trades the lots their tier needs. A new client\'s first deposit is their FTD.',prev:'n41',next:'d53'},
+ {n:1,cards:['n11','n12'],t:'How a client finds our page',s:'A Korean user taps Trade Now in the Investing.com Android app, and lands on our page with Investing.com\'s subID in the link.',prev:null,next:'d21'},
+ {n:2,cards:['d21','n22'],t:'Email, or straight to the app',s:'Leaving an email is the lead Investing.com is paid for, at US$25. Tapping 앱 다운로드 skips it, so there\'s no fee.',prev:'n12',next:'n31'},
+ {n:3,cards:['n31','n32'],t:'Getting the TMGM app',s:'Both ways download the TMGM app through the OneLink, and the app opens on the $700 cashback page.',prev:'n22',next:'n41'},
+ {n:4,cards:['n41'],t:'Joining the $700',s:'In the app, the client signs up and joins the $700, which takes them to KYC. Deposits made before joining don\'t count.',prev:'n32',next:'n51'},
+ {n:5,part:1,parts:2,cards:['n51','n52'],t:'From the first deposit to the lots',s:'The client makes a new deposit and trades the lots their tier needs. A new client\'s first deposit is their FTD, and the FTD postback goes out.',prev:'n41',next:'d53'},
  {n:5,part:2,parts:2,cards:['d53','n61'],t:'From the tier check to the cashback',s:'We check deposits and lots against each tier, and the cashback is paid into the client\'s trading account.',prev:'n52',next:null}
 ];
 /* the branches on the flowchart, folded into the step they belong to */
 var BR={
- d22:{lead:'Already with TMGM?',text:'They skip account opening, and log in to the client portal with the password they already have.'},
- n41:{lead:'No deposit?',text:'They stay a lead, not an FTD. Some leads stop even earlier, at account opening.',leak:true},
+ d21:{lead:'Taps 앱 다운로드 instead?',text:'They skip the email and go straight to the app. No lead, so no fee.'},
+ n41:{lead:'No deposit?',text:'They stay a paid lead, not an FTD. Some stop even earlier and never get the app.',leak:true},
  d53:{lead:'Not there yet?',text:'The client keeps depositing and trading until 31 Dec 2026.'}
 };
 var logoSrc=slide.querySelector('.sl-logo').getAttribute('src');
